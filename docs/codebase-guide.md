@@ -7,7 +7,7 @@ This guide describes the repository's current working tree, including uncommitte
 
 ## 1. Product and current boundaries
 
-`ai-test-agent` is a browser-based workspace for testing LLM requests through OpenRouter or compatible provider APIs. It contains four tools:
+AI Labs (`ai-labs`) is a browser-based workspace for testing LLM requests through OpenRouter or compatible provider APIs. It contains four tools:
 
 | Tool | What it does | Useful for | Current limitations |
 | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ This guide describes the repository's current working tree, including uncommitte
 
 The app has no application backend, account system, organization model, or server-side quota enforcement. Multiple visitors can use a hosted copy, but their browser storage is independent. “Local-first” describes editing and persistence; model calls still require network access. There is no service worker providing a separately managed offline installation.
 
-There is currently no landing page or key-onboarding wizard. `/` redirects to chat. The owner supplied the external demo API base URL `https://g1.lt/home/api/v1/ai-test/`, but reports that it is not working yet. Its intended contract accepts any random API key; the backend is not implemented in this repository. Every tool currently requires a nonempty key, so the planned demo button can configure a dummy key without asking the visitor for a real one.
+There is currently no landing page or key-onboarding wizard. `/` redirects to chat. The owner supplied the external demo API base URL `https://g1.lt/home/api/v1/ai-labs/`, but reports that it is not working yet. Its intended contract accepts any random API key; the backend is not implemented in this repository. Every tool currently requires a nonempty key, so the planned demo button can configure a dummy key without asking the visitor for a real one.
 
 ## 2. Stack and startup
 
@@ -66,6 +66,8 @@ Paths below are relative to `import.meta.env.BASE_URL`.
 The chat tab is initialized from `?tab=multiple` once. Subsequent tab changes use local state, preserving the in-memory workspace without triggering route blocking.
 
 `Toolbar` provides New, Load, Save, Save As, tool navigation, and Settings, with a mobile menu. Each editor supplies its own Load path. `RecordsList` supplies case-insensitive name filtering, updated timestamps, navigation, and delete confirmation to all four list pages. `PageLayout` supplies the centered list/settings shell.
+
+Settings links carry the source URL in router state. Its Back action returns through browser history to that page, preserving the record path, query and fragment. Direct visits to Settings fall back to the home page.
 
 `useUnsavedChanges` shares route and in-page discard handling. Each editor computes its own dirty snapshot. Leave clears the dirty ref before proceeding; Stay/Escape retains changes. This is in-app navigation protection, not a complete browser-close backup mechanism.
 
@@ -175,7 +177,12 @@ The adapter asks the provider for strict structured output, then parses the retu
 
 ## 7. Persistence and state lifetime
 
-The single PouchDB database is named `ai-test-agent`. Documents use `_id` prefixes and `type` discriminators; updates require `_rev`. Prefix scans use `allDocs`, not Mango indexes. Record lists sort by `updatedAt` descending in memory. Hooks invalidate their query families after mutations.
+The single PouchDB database is named `ai-labs`. Documents use `_id` prefixes and `type` discriminators; updates require `_rev`. Prefix scans use `allDocs`, not Mango indexes. Record lists sort by `updatedAt` descending in memory. Hooks invalidate their query families after mutations.
+
+Startup runs `db/migrate-storage.ts` before mounting the app. It copies the legacy
+`ai-test-agent` database once, preserves revisions and deletion tombstones, and leaves
+the source intact as a backup. It also moves drafts/preferences to the `ai-labs:`
+prefix and changes legacy demo profiles to the new `/ai-labs/` API endpoint.
 
 | Document prefix / ID | Type | Persisted content |
 | --- | --- | --- |
@@ -189,7 +196,7 @@ The single PouchDB database is named `ai-test-agent`. Documents use `_id` prefix
 
 Save As creates a fresh document and navigates to it. Save updates the current document and timestamp. Deleting an active provider clears the selected provider ID. Initial settings creation handles a concurrent-create conflict by reading the winning document.
 
-Local storage uses the `ai-test-agent:` prefix:
+Local storage uses the `ai-labs:` prefix:
 
 | Key suffix | Purpose |
 | --- | --- |
@@ -237,7 +244,7 @@ yarn preview
 
 The dev server uses port 5174. `build` runs TypeScript checks before Vite emits `dist/`. `APP_BASE_PATH` defaults to `/` and controls both assets and router basename; for a subdirectory build, use for example `APP_BASE_PATH=/llm-test/ yarn build`.
 
-Deploy `dist/` to an HTTPS static host with SPA fallback to `index.html`, including deep links beneath the configured base path. Provider APIs need appropriate browser CORS support. Vite dev/preview are not the production service. The external demo backend is operated separately at `https://g1.lt/home/api/v1/ai-test/` and is intended to accept a random dummy API key. It is not working yet according to the owner; availability and SDK path compatibility remain unverified.
+Deploy `dist/` to an HTTPS static host with SPA fallback to `index.html`, including deep links beneath the configured base path. Provider APIs need appropriate browser CORS support. Vite dev/preview are not the production service. The external demo backend is operated separately at `https://g1.lt/home/api/v1/ai-labs/` and is intended to accept a random dummy API key. It is not working yet according to the owner; availability and SDK path compatibility remain unverified.
 
 GitHub Actions installs dependencies, runs lint/tests, and builds on push and pull request. Tests are colocated with components, hooks, pages, and library modules. Shared setup supplies fake IndexedDB and browser API shims; the render helper uses a data router so `useBlocker` works. UI-kit resize tests run with the app suite.
 

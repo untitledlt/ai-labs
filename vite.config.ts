@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import { readFileSync } from 'node:fs';
 
 export default defineConfig({
-  base: process.env.APP_BASE_PATH || '/ai-test/',
+  base: process.env.APP_BASE_PATH || '/ai-labs/',
   plugins: [react(), {
     name: 'distribution-license',
     generateBundle() {

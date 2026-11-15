@@ -219,7 +219,7 @@ export async function loadExample(example: Example): Promise<string> {
   // unrestricted model from a previous provider. Preserve unrelated draft storage.
   if (example.type === 'record') {
     try {
-      localStorage.setItem('ai-test-agent:last-model', '');
+      localStorage.setItem('ai-labs:last-model', '');
     } catch {
       /* The saved copy remains loadable if preferences are unavailable. */
     }

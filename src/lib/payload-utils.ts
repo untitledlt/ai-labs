@@ -1,4 +1,4 @@
-import type { AiTestAgentPayload, Choice, Message, ToolCall, ToolDefinition } from '../types';
+import type { AiLabsPayload, Choice, Message, ToolCall, ToolDefinition } from '../types';
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -47,14 +47,14 @@ export function isWebSearchTool(value: unknown): boolean {
   return (value as { type?: unknown }).type === 'openrouter:web_search';
 }
 
-export function parsePayload(raw: string): AiTestAgentPayload | null {
+export function parsePayload(raw: string): AiLabsPayload | null {
   try {
     const parsed: unknown = JSON.parse(raw);
     if (
       isObject(parsed) && Array.isArray(parsed.messages) && parsed.messages.every(isMessage)
       && (parsed.tools === undefined || Array.isArray(parsed.tools))
     ) {
-      return parsed as AiTestAgentPayload;
+      return parsed as AiLabsPayload;
     }
     return null;
   } catch {

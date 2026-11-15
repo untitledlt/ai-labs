@@ -29,7 +29,7 @@ The proxy still needs server-side model restrictions, rate/quota enforcement, re
 
 ## 1. Known state and scope
 
-- Demo API base URL: `https://g1.lt/home/api/v1/ai-test/`.
+- Demo API base URL: `https://g1.lt/home/api/v1/ai-labs/`.
 - Owner reports that the backend currently has only `/agent/submit`. Its implementation, method, request shape, and response shape have not been provided or verified.
 - The demo was previously reported as not working yet. This document does not claim it is live.
 - Intended authentication: any random client key is accepted; the backend uses the owner's real OpenRouter key upstream.
@@ -41,7 +41,7 @@ The following route paths were verified using a fake SDK HTTP transport that pri
 
 ## 2. Routes needed by the current frontend
 
-Let **B** mean `https://g1.lt/home/api/v1/ai-test/`. Incoming paths below are appended to B; upstream paths are absolute paths on `https://openrouter.ai`.
+Let **B** mean `https://g1.lt/home/api/v1/ai-labs/`. Incoming paths below are appended to B; upstream paths are absolute paths on `https://openrouter.ai`.
 
 | Incoming route | OpenRouter upstream | Frontend functionality | Priority |
 | --- | --- | --- | --- |
@@ -73,7 +73,7 @@ Observed with the fake transport:
 
 ```text
 Current call:       POST https://openrouter.ai/api/alpha/decisions
-Per-call override: POST https://g1.lt/home/api/v1/ai-test/api/alpha/decisions
+Per-call override: POST https://g1.lt/home/api/v1/ai-labs/api/alpha/decisions
 ```
 
 For a demo profile, pass its base URL through the operation options:

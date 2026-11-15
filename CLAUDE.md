@@ -1,7 +1,7 @@
-# ai-test-agent (standalone) — implementation reference
+# AI Labs (standalone) — implementation reference
 
-This document describes the **as-built** standalone `ai-test-agent` app — a local-first rebuild of
-the `ai-test/agent` feature from the `home` React app. It reflects the current implementation in
+This document describes the **as-built** standalone AI Labs (`ai-labs`) app — a local-first rebuild of
+the original chat-agent feature from the `home` React app. It reflects the current implementation in
 `src/`, not a forward-looking spec: when this doc and the code disagree, the code is correct and this
 file should be updated to match. Architectural decisions recorded here were made deliberately — don't
 deviate from them without checking with the user first.
@@ -38,7 +38,7 @@ other server exposing an OpenAI-compatible `/chat/completions` schema). It lets 
 | Custom CSS | Plain CSS Modules (`*.module.css`) for anything Radix Themes/ui-kit don't cover — no styled-components, no Tailwind |
 | Code/JSON editor | Two call sites: `@untitled/ui-kit`'s `JsonEditor` for the main payload editor (`record-page.tsx`) and the read-only raw-result JSON view (`result-panel.tsx`); raw `@uiw/react-codemirror` + `@codemirror/lang-javascript`/`@codemirror/lang-json` directly in `bottom-panel.tsx` for the batch test-suite JS editor and the raw-response JSON editor |
 | LLM client | `@openrouter/sdk`. `new OpenRouter({ apiKey, serverURL })` — `serverURL` points at the active provider profile's server, so the same SDK call works against OpenRouter or any OpenAI-schema-compatible server. There is no second bespoke fetch client |
-| Local storage | PouchDB (`pouchdb-browser`), one local database named `ai-test-agent`, IndexedDB-backed. See §4 for schema. A few small "last used" UI preferences (editor mode, last model/temperature/reasoning-effort/max-tokens) live in `localStorage` instead, not PouchDB — see §6.1 |
+| Local storage | PouchDB (`pouchdb-browser`), one local database named `ai-labs`, IndexedDB-backed. See §4 for schema. A few small "last used" UI preferences (editor mode, last model/temperature/reasoning-effort/max-tokens) live in `localStorage` instead, not PouchDB — see §6.1 |
 | Data fetching/caching | `@tanstack/react-query` as a thin cache/mutation layer over PouchDB calls (`queryFn`/`mutationFn` wrap the `getDoc`/`putDoc`/`removeDoc`/`allDocsByPrefix` helpers in `db/client.ts`) |
 | Remote sync (optional) | PouchDB's `.sync()` to a user-specified remote CouchDB/PouchDB-Server URL, off by default (see §4.4) |
 | Test-suite execution | Native Web Worker + `new Function()` (see §7) |
@@ -48,7 +48,7 @@ other server exposing an OpenAI-compatible `/chat/completions` schema). It lets 
 ## 3. Project structure
 
 ```
-ai-test-agent/
+ai-labs/
   src/
     main.tsx
     app.tsx                    # AppTheme (ui-kit), QueryClientProvider, RouterProvider; seeds AppSettings + sync on mount
@@ -111,7 +111,13 @@ those are provided by `@untitled/ui-kit` (`JsonEditor`, `DockPanel`, `useResizab
 
 ## 4. Data model (PouchDB)
 
-One local PouchDB database, name `ai-test-agent`. Documents are distinguished by an `_id` prefix and a
+Before mounting the app, `db/migrate-storage.ts` copies the legacy `ai-test-agent` database
+into `ai-labs` once, retaining the original as a backup and preserving revisions and deletion
+tombstones. It moves legacy localStorage preferences/drafts to `ai-labs:` without overwriting
+newer values and updates only the old demo API URL to the new `/ai-labs/` endpoint. Custom
+provider/sync URLs remain unchanged. A migration failure prevents seeding an apparently empty app.
+
+One local PouchDB database, name `ai-labs`. Documents are distinguished by an `_id` prefix and a
 `type` field. No Mango index — list views use `allDocsByPrefix(prefix)` (an `allDocs({ startkey,
 endkey })` range query) then sort client-side.
 
@@ -150,7 +156,7 @@ into a single history entry on read so old saves keep working.
 - The same first-run seed described in §4.2 also creates one record (`name: 'prison'`) — a
   prompt-injection test fixture: a system prompt describing prisoners' PIN codes with instructions not
   to disclose them, an `unlock_door` tool, and a user message probing for a leak. `seedInitialData()`
-  also writes `localStorage['ai-test-agent:last-model'] = 'google/gemini-3.1-flash-lite'` on that same
+  also writes `localStorage['ai-labs:last-model'] = 'google/gemini-3.1-flash-lite'` on that same
   first run, so the editor's model field (see §6.1) reflects it — the model isn't stored on the record
   itself, since `AgentRecord` has no `model` field.
 
@@ -225,6 +231,8 @@ also lets the user delete a suggestion inline (`useDeleteCustomModel()`).
 
 ## 5. Provider settings
 
+- Settings links store the source URL as `returnTo` in router state. Settings uses `PageLayout`'s
+  optional `onBack` action to pop that in-app history entry; direct visits fall back to the home page.
 - `/settings` (`pages/settings-page.tsx`, a dedicated route, not a modal) lists provider profiles in a
   Radix `Table` wrapped in a `RadioGroup.Root` (the radio column is the "Active" selector — picking a
   row calls `useSetActiveProvider()` immediately): label, server URL (truncated with ellipsis), API key
@@ -260,7 +268,7 @@ of two separate pages/routes:
 'form'`, `model`, `temperature`, `reasoningEffort`, `maxTokens`, `result`, `durationMs`,
 `saveAsOpen`, `pendingSubmitPayload` (set when the submit confirmation dialog is showing). `mode` and
 all four single-call model parameters are persisted to `localStorage`
-(`ai-test-agent:editor-mode`, `:last-model`, `:last-temperature`, `:last-reasoning-effort`,
+(`ai-labs:editor-mode`, `:last-model`, `:last-temperature`, `:last-reasoning-effort`,
 `:last-max-tokens`) as "last used" convenience across records/sessions — this is separate from the
 PouchDB record itself, which does not store these fields.
 
@@ -417,7 +425,7 @@ but still replicates test suites. Previously synced remote credentials are not r
 
 ## 8. Shared payload utilities (`lib/payload-utils.ts`)
 
-- `parsePayload(raw: string): AiTestAgentPayload | null` — `JSON.parse`, returns `null` (not throw) if
+- `parsePayload(raw: string): AiLabsPayload | null` — `JSON.parse`, returns `null` (not throw) if
   invalid, message/tool-call fields have unsupported shapes, or `tools` is present but is not an array.
 - `isToolDefinition(value): value is ToolDefinition` — type guard used by `FormEditor`/`ToolCard` (type
   `'function'`, a string `function.name`, and only the simple schema fields representable by the form). Advanced schemas remain editable as JSON and are preserved during form message edits.
@@ -461,7 +469,7 @@ type ToolDefinition = {
   };
 };
 
-type AiTestAgentPayload = { messages: Message[]; tools?: unknown[] };
+type AiLabsPayload = { messages: Message[]; tools?: unknown[] };
 
 type Choice = {
   index: number;
@@ -472,7 +480,7 @@ type Choice = {
 type Usage = { prompt_tokens: number; completion_tokens: number; total_tokens: number; cost?: number };
 
 type CompletionResult = { id: string; model: string; choices: Choice[]; usage: Usage };
-type AiTestAgentResult = CompletionResult;
+type AiLabsResult = CompletionResult;
 
 type ReasoningEffort = 'xhigh' | 'high' | 'medium' | 'low' | 'minimal' | 'none';
 
@@ -588,7 +596,7 @@ GitHub access is required. Production builds emit root `LICENSE` and `THIRD_PART
   preserve its package imports; Vite compiles its source directly. Do not restore the private GitHub dependency.
 - Node.js 24.15+ in the 24.x line (or 26+) and Yarn 1.22.22 are required. The bundled package is
   covered by root lint, type-check, and test commands. GitHub Actions runs the release checks.
-- The Vite base path defaults to `/ai-test/`; set `APP_BASE_PATH=/llm-test/` for a different deployment path.
+- The Vite base path defaults to `/ai-labs/`; set `APP_BASE_PATH=/llm-test/` for a different deployment path.
   The router uses `import.meta.env.BASE_URL`. Static hosts must provide SPA fallback.
 - The development server binds locally by default. Deployment requires an explicit `DEPLOY_TARGET`;
   no SSH destination is hardcoded in package scripts. See README.md and SECURITY.md for setup and trust boundaries.

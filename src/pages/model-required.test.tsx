@@ -46,7 +46,7 @@ describe('required model selection', () => {
     expectNoGeneration();
   });
   it.each(cases)('requires a model for every active $name task while allowing excluded blanks', async ({ Page, key, draft }) => {
-    localStorage.setItem(`ai-test-agent:${key}-draft`, JSON.stringify({ name: 'Ready', ...draft, tasks: [task, { ...task, id: 'second', model: 'test/other' }], callCount: 1 }));
+    localStorage.setItem(`ai-labs:${key}-draft`, JSON.stringify({ name: 'Ready', ...draft, tasks: [task, { ...task, id: 'second', model: 'test/other' }], callCount: 1 }));
     renderWithProviders(<Page />);
     const fields = await screen.findAllByPlaceholderText('Model');
     const start = screen.getByRole('button', { name: 'Start' });
@@ -101,7 +101,7 @@ describe('visible request errors', () => {
       id: 'test', model: 'example', choices: [{ index: 0, finish_reason: 'stop', message: { role: 'assistant', content: 'Retry succeeded' } }],
       usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 },
     });
-    localStorage.setItem('ai-test-agent:last-model', 'example');
+    localStorage.setItem('ai-labs:last-model', 'example');
     renderWithProviders(<RecordPage />);
     const submit = screen.getByRole('button', { name: 'Submit' });
     await waitFor(() => expect(submit).toBeEnabled());
@@ -116,7 +116,7 @@ describe('visible request errors', () => {
 
   it.each(cases)('shows failed requests in $name results', async ({ Page, key, draft }) => {
     for (const submit of [submitDecision, submitExtraction, submitImageGeneration]) vi.mocked(submit).mockRejectedValue(new Error(message));
-    localStorage.setItem(`ai-test-agent:${key}-draft`, JSON.stringify({ name: 'Ready', ...draft, tasks: [{ ...task, model: 'example' }], callCount: 1 }));
+    localStorage.setItem(`ai-labs:${key}-draft`, JSON.stringify({ name: 'Ready', ...draft, tasks: [{ ...task, model: 'example' }], callCount: 1 }));
     renderWithProviders(<Page />);
     const start = screen.getByRole('button', { name: 'Start' });
     await waitFor(() => expect(start).toBeEnabled());

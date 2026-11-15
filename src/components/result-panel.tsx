@@ -4,11 +4,11 @@ import { SegmentedControl, Flex, Box, Text, Button, Card, Code, Heading, Callout
 import { formatTokens, formatCost, formatDuration } from '../lib/format';
 import { formatToolCall } from '../lib/payload-utils';
 import { JsonEditor } from '@untitled/ui-kit';
-import type { AiTestAgentResult } from '../types';
+import type { AiLabsResult } from '../types';
 import styles from './result-panel.module.css';
 
 type ResultPanelProps = {
-  result: AiTestAgentResult | null;
+  result: AiLabsResult | null;
   durationMs: number | null;
   onAppendToMessages: () => void;
   error?: string | null;

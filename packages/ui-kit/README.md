@@ -1,6 +1,6 @@
 # @untitled/ui-kit
 
-Bundled source for the shared Radix Themes components used by ai-test-agent.
+Bundled source for the shared Radix Themes components used by AI Labs.
 This Yarn workspace replaces the private GitHub dependency; no GitHub credentials
 or separate package build are required. Existing `@untitled/ui-kit` imports stay the same.
 

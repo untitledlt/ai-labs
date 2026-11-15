@@ -9,7 +9,7 @@ import type {
   ProviderProfile,
 } from './types';
 
-export const db = new PouchDB('ai-test-agent');
+export const db = new PouchDB('ai-labs');
 
 export type AnyDoc =
   | AgentRecord

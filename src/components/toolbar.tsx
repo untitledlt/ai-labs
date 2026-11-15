@@ -13,7 +13,7 @@ import {
   SaveAll,
   Settings,
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { createPath, useLocation, useNavigate } from 'react-router-dom';
 import styles from './toolbar.module.css';
 
 type ToolbarProps = {
@@ -27,6 +27,7 @@ type ToolbarProps = {
 
 export function Toolbar({ name, onNew, onSave, onSaveAs, isSaving, loadPath = '/agent/records' }: ToolbarProps) {
   const navigate = useNavigate();
+  const location = useLocation();
 
   return (
     <Flex
@@ -46,7 +47,7 @@ export function Toolbar({ name, onNew, onSave, onSaveAs, isSaving, loadPath = '/
         </Flex>
         <Flex direction="column" style={{ minWidth: 0, maxWidth: 180 }}>
           <Text size="3" weight="bold" style={{ letterSpacing: '-0.01em', whiteSpace: 'nowrap' }}>
-            AI Test
+            AI Labs
           </Text>
           <Text color="gray" title={name || 'Untitled'} style={{ fontSize: 10, lineHeight: '14px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {name || 'Untitled'}
@@ -95,7 +96,7 @@ export function Toolbar({ name, onNew, onSave, onSaveAs, isSaving, loadPath = '/
             <Receipt size={16} /> Structured extraction
           </DropdownMenu.Item>
           <DropdownMenu.Separator />
-          <DropdownMenu.Item onSelect={() => navigate('/settings')}>
+          <DropdownMenu.Item onSelect={() => navigate('/settings', { state: { returnTo: createPath(location) } })}>
             <Settings size={16} /> Settings
           </DropdownMenu.Item>
           <DropdownMenu.Group className={styles.mobileOnly}>

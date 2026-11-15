@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import {
   Heading,
   Table,
@@ -29,6 +30,8 @@ import { maskApiKey } from '../lib/format';
 import type { ProviderProfile } from '../db/types';
 
 export function SettingsPage() {
+  const location = useLocation();
+  const navigate = useNavigate();
   const providersQuery = useProviders();
   const settingsQuery = useAppSettings();
   const saveProvider = useSaveProvider();
@@ -66,7 +69,8 @@ export function SettingsPage() {
   const syncRemoteURL = syncUrlDraft ?? syncSettingsQuery.data?.syncRemoteURL ?? '';
 
   return (
-    <PageLayout title="Settings" backPath="/agent" backLabel="Back to editor">
+    <PageLayout title="Settings" backPath="/" backLabel="Back"
+      onBack={typeof location.state?.returnTo === 'string' ? () => navigate(-1) : undefined}>
       <Flex justify="between" align="center" mb="3">
         <Heading size="4">Providers</Heading>
         <Button
@@ -171,7 +175,7 @@ export function SettingsPage() {
             type="password"
             autoComplete="off"
             value={syncRemoteURL}
-            placeholder="https://user:pass@host/ai-test-agent"
+            placeholder="https://user:pass@host/ai-labs"
             onChange={(event) => setSyncUrlDraft(event.target.value)}
             onBlur={() => {
               if (syncUrlDraft !== null) {

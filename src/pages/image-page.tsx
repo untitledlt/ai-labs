@@ -26,7 +26,7 @@ import type { ImageGenCallResult } from '../types';
 import type { ImageGenRecord } from '../db/types';
 import styles from './decision-page.module.css';
 
-const DRAFT_STORAGE_KEY = 'ai-test-agent:image-gen-draft';
+const DRAFT_STORAGE_KEY = 'ai-labs:image-gen-draft';
 
 function buildImageGenContentString(
   prompt: string,

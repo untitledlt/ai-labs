@@ -28,7 +28,7 @@ export function OnboardingDialog({ toolName, onCancel, onComplete }: OnboardingD
   return (
     <Dialog.Root open onOpenChange={(open) => { if (!open && !complete.isPending) onCancel(); }}>
       <Dialog.Content maxWidth="620px" aria-busy={complete.isPending}>
-        <Dialog.Title>Try AI Test</Dialog.Title>
+        <Dialog.Title>Try AI Labs</Dialog.Title>
         <Dialog.Description size="2" mb="4">
           Explore {toolName} with the demo, or connect your own OpenRouter key.
         </Dialog.Description>
@@ -97,9 +97,9 @@ export function OnboardingDialog({ toolName, onCancel, onComplete }: OnboardingD
             </Text>
           </details>
           <details className={styles.sync}>
-            <summary>About AI Test and running locally</summary>
+            <summary>About AI Labs and running locally</summary>
             <Text as="p" size="2" mt="2">
-              AI Test is source available and free for noncommercial use under the PolyForm
+              AI Labs is source available and free for noncommercial use under the PolyForm
               Noncommercial license. You can inspect the source and run it locally for those
               uses if you prefer not to trust this domain.
             </Text>

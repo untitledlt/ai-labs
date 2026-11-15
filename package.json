@@ -1,5 +1,5 @@
 {
-  "name": "ai-test-agent",
+  "name": "ai-labs",
   "private": true,
   "version": "0.0.1",
   "license": "PolyForm-Noncommercial-1.0.0",
@@ -13,7 +13,7 @@
     "typecheck": "tsc -b",
     "build": "yarn typecheck && vite build",
     "build:deploy": "yarn build && yarn deploy",
-    "deploy": "rsync -avz --delete -- dist/ \"${DEPLOY_TARGET:?Set DEPLOY_TARGET to your static host destination}\"",
+    "deploy": "node --env-file-if-exists=.env scripts/deploy.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",

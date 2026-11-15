@@ -48,7 +48,7 @@ describe('bundled examples', () => {
     for (const record of records) expect(record.multipleResultsHistory).toBeUndefined();
 
     // Loading every tool preserves local drafts and provider state.
-    localStorage.setItem('ai-test-agent:image-gen-draft', 'preserved');
+    localStorage.setItem('ai-labs:image-gen-draft', 'preserved');
     for (const example of EXAMPLES) {
       const route = await loadExample(example);
       expect(route).toMatch(new RegExp(`^${example.tool}/`));
@@ -59,7 +59,7 @@ describe('bundled examples', () => {
       for (const image of content.inputImages ?? []) expect(image.dataUrl).toMatch(/^data:image\/png;base64,/);
     }
     expect(await allDocsByPrefix('provider:')).toHaveLength(0);
-    expect(localStorage.getItem('ai-test-agent:image-gen-draft')).toBe('preserved');
+    expect(localStorage.getItem('ai-labs:image-gen-draft')).toBe('preserved');
     expect(network).not.toHaveBeenCalled();
   });
 });

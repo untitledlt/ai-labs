@@ -29,7 +29,7 @@ export type ToolDefinition = {
   };
 };
 
-export type AiTestAgentPayload = { messages: Message[]; tools?: unknown[] };
+export type AiLabsPayload = { messages: Message[]; tools?: unknown[] };
 
 export type Choice = {
   index: number;
@@ -41,7 +41,7 @@ export type Usage = { prompt_tokens: number; completion_tokens: number; total_to
 
 export type CompletionResult = { id: string; model: string; choices: Choice[]; usage: Usage };
 
-export type AiTestAgentResult = CompletionResult;
+export type AiLabsResult = CompletionResult;
 
 export type ReasoningEffort = 'xhigh' | 'high' | 'medium' | 'low' | 'minimal' | 'none';
 

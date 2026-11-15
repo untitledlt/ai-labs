@@ -4,11 +4,11 @@ Status: draft
 Date: 2026-10-30  
 Scope: landing-page requirements and integration considerations; not an approved implementation plan
 
-Update: the owner supplied the demo API base URL `https://g1.lt/home/api/v1/ai-test/` and reports that it is not working yet. Its intended authentication contract accepts any random API key. Provider-profile/API-key sync has now been disabled in the app.
+Update: the owner supplied the demo API base URL `https://g1.lt/home/api/v1/ai-labs/` and reports that it is not working yet. Its intended authentication contract accepts any random API key. Provider-profile/API-key sync has now been disabled in the app.
 
 ## 1. Requested direction
 
-Turn the existing application into an online collection of LLM testing tools. The landing page should explain each tool through a card, then let visitors configure their OpenRouter API key or try a demo without a key. Direct OpenRouter use must keep the visitor's key away from every other server. Demo requests will use the owner's external service at `https://g1.lt/home/api/v1/ai-test/`, which is not operational yet and is intended to accept any random API key. The frontend should generate a dummy key for it. The requested server-side controls are rate, model, and per-IP request limits; those controls have not been independently verified in this repository.
+Turn the existing application into an online collection of LLM testing tools. The landing page should explain each tool through a card, then let visitors configure their OpenRouter API key or try a demo without a key. Direct OpenRouter use must keep the visitor's key away from every other server. Demo requests will use the owner's external service at `https://g1.lt/home/api/v1/ai-labs/`, which is not operational yet and is intended to accept any random API key. The frontend should generate a dummy key for it. The requested server-side controls are rate, model, and per-IP request limits; those controls have not been independently verified in this repository.
 
 The existing [codebase guide](codebase-guide.md) describes what is implemented. This document captures the requested direction and calls out decisions that remain open. No demo service needs to be created in this repository. The implemented sync filter keeps provider profiles and keys local; other changes below remain proposed.
 
@@ -94,7 +94,7 @@ Alternative path: **Try demo — no API key needed**
 
 > Try selected models without your own key. Demo requests pass through our demo server and OpenRouter. Model availability, request rates, and requests per IP address are limited.
 
-Use `https://g1.lt/home/api/v1/ai-test/` as the demo API base URL. Display it read-only when selected, or populate the existing URL control if that remains the chosen UI. Generate a fresh non-secret dummy key (for example, `demo-${randomUUID()}`) for the demo profile. A demo selection must never reuse or forward a previously entered visitor key.
+Use `https://g1.lt/home/api/v1/ai-labs/` as the demo API base URL. Display it read-only when selected, or populate the existing URL control if that remains the chosen UI. Generate a fresh non-secret dummy key (for example, `demo-${randomUUID()}`) for the demo profile. A demo selection must never reuse or forward a previously entered visitor key.
 
 The two privacy explanations belong beside their respective actions. Direct-key privacy wording must not imply that demo prompts bypass the demo server.
 
@@ -140,7 +140,7 @@ flowchart LR
     Limits -->|Owner key + allowed request| OR
 ```
 
-The demo backend is external to this repository. Its base URL is `https://g1.lt/home/api/v1/ai-test/`, including the trailing slash. The owner reports that it is not working yet; availability and API compatibility have not been tested. Its intended contract accepts any random API key. The frontend can use the existing OpenRouter SDK adapter with this base URL and a generated dummy key once the service is available. Supported tool/API coverage remains to be confirmed. Treat this as a base URL, not a chat-completion route; verify SDK-generated request paths during integration.
+The demo backend is external to this repository. Its base URL is `https://g1.lt/home/api/v1/ai-labs/`, including the trailing slash. The owner reports that it is not working yet; availability and API compatibility have not been tested. Its intended contract accepts any random API key. The frontend can use the existing OpenRouter SDK adapter with this base URL and a generated dummy key once the service is available. Supported tool/API coverage remains to be confirmed. Treat this as a base URL, not a chat-completion route; verify SDK-generated request paths during integration.
 
 Until the service is operational, the landing page should label the demo as unavailable rather than imply that it can successfully run requests.
 

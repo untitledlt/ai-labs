@@ -55,7 +55,7 @@ License generation uses Vite's built-in
    that database password. Also revoke provider keys if a version that synced profiles
    was used. Configure connection settings separately on each device from now on.
 3. **Deployment isolation.** Use a dedicated HTTPS origin and the headers in SECURITY.md.
-   `/ai-test/` alone is not a boundary from other apps on the same origin. Only deploy
+   `/ai-labs/` alone is not a boundary from other apps on the same origin. Only deploy
    `dist/`; never expose repository files, `.git`, development servers or shared API keys.
 4. **Demo backend.** Its code, hosting, credentials, quotas, data retention and deployed
    CORS/security headers were outside this repository review. Frontend limits and dummy

@@ -1,7 +1,7 @@
 import { Button, Card, Flex, Heading, Text } from '@radix-ui/themes';
 import { FlaskConical, Image, ListChecks, MessagesSquare, Receipt, Settings } from 'lucide-react';
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { createPath, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useActiveProvider } from '../hooks/use-providers';
 import { isOnboardingComplete } from '../lib/onboarding';
 import { OnboardingDialog } from '../components/onboarding-dialog';
@@ -37,6 +37,7 @@ const tools = [
 
 export function LandingPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { activeProvider, isLoading } = useActiveProvider();
   const [loadError, setLoadError] = useState('');
   const [loadingExample, setLoadingExample] = useState<string | null>(null);
@@ -48,10 +49,10 @@ export function LandingPage() {
       <header className={styles.header}>
         <Flex align="center" gap="2">
           <FlaskConical size={24} aria-hidden="true" />
-          <Text size="4" weight="bold">AI Test</Text>
+          <Text size="4" weight="bold">AI Labs</Text>
         </Flex>
         <Button asChild variant="soft" color="gray">
-          <Link to="/settings"><Settings size={16} aria-hidden="true" /> Settings</Link>
+          <Link to="/settings" state={{ returnTo: createPath(location) }}><Settings size={16} aria-hidden="true" /> Settings</Link>
         </Button>
       </header>
       <main>

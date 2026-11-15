@@ -35,8 +35,8 @@ import { createDefaultTask, DEFAULT_TEST_SUITE, migrateLegacyRecord } from '../l
 import { REASONING_EFFORT_OPTIONS } from '../lib/reasoning-effort';
 import { randomUUID } from '../lib/uuid';
 import type {
-  AiTestAgentPayload,
-  AiTestAgentResult,
+  AiLabsPayload,
+  AiLabsResult,
   BatchCallResult,
   BatchTask,
   CheckResult,
@@ -46,11 +46,11 @@ import type {
 import styles from './record-page.module.css';
 
 const BLANK_CONTENT = JSON.stringify({ messages: [] }, null, 2);
-const MODE_STORAGE_KEY = 'ai-test-agent:editor-mode';
-const MODEL_STORAGE_KEY = 'ai-test-agent:last-model';
-const TEMPERATURE_STORAGE_KEY = 'ai-test-agent:last-temperature';
-const REASONING_EFFORT_STORAGE_KEY = 'ai-test-agent:last-reasoning-effort';
-const MAX_TOKENS_STORAGE_KEY = 'ai-test-agent:last-max-tokens';
+const MODE_STORAGE_KEY = 'ai-labs:editor-mode';
+const MODEL_STORAGE_KEY = 'ai-labs:last-model';
+const TEMPERATURE_STORAGE_KEY = 'ai-labs:last-temperature';
+const REASONING_EFFORT_STORAGE_KEY = 'ai-labs:last-reasoning-effort';
+const MAX_TOKENS_STORAGE_KEY = 'ai-labs:last-max-tokens';
 
 function loadStoredMode(): 'editor' | 'form' {
   const stored = localStorage.getItem(MODE_STORAGE_KEY);
@@ -110,11 +110,11 @@ export function RecordPage() {
   const chatModelPriceByValue = new Map(
     Array.from(chatModelOptionsById.entries()).map(([id, options]) => [id, formatVisionModelPrice(options)] as const),
   );
-  const [result, setResult] = useState<AiTestAgentResult | null>(null);
+  const [result, setResult] = useState<AiLabsResult | null>(null);
   const [requestError, setRequestError] = useState<string | null>(null);
   const [durationMs, setDurationMs] = useState<number | null>(null);
   const [saveAsOpen, setSaveAsOpen] = useState(false);
-  const [pendingSubmitPayload, setPendingSubmitPayload] = useState<AiTestAgentPayload | null>(null);
+  const [pendingSubmitPayload, setPendingSubmitPayload] = useState<AiLabsPayload | null>(null);
 
   // Multiple-call state
   const [initialTask] = useState(createDefaultTask);
@@ -306,7 +306,7 @@ export function RecordPage() {
     );
   }
 
-  async function performSubmit(messages: AiTestAgentPayload['messages'], tools: AiTestAgentPayload['tools']) {
+  async function performSubmit(messages: AiLabsPayload['messages'], tools: AiLabsPayload['tools']) {
     if (!activeProvider?.apiKey || !model.trim() || completion.isPending) return;
     if (!await runGuard.approve({ taskCount: 1, activeTaskCount: 1, callCount: 1,
       payloads: [{ model, messages, tools, temperature, reasoningEffort, maxTokens }] })) return;

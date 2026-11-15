@@ -27,7 +27,7 @@ import type { ExtractionCallResult } from '../types';
 import type { ExtractRecord } from '../db/types';
 import styles from './decision-page.module.css';
 
-const DRAFT_STORAGE_KEY = 'ai-test-agent:extract-draft';
+const DRAFT_STORAGE_KEY = 'ai-labs:extract-draft';
 const DEFAULT_INSTRUCTIONS =
   'Extract the requested fields from the attached image(s) according to the provided JSON schema.';
 

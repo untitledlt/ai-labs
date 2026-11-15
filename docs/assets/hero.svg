@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="480" viewBox="0 0 1280 480" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">AI Labs — put models under the microscope</title>
+  <desc id="desc">A dark laboratory-inspired banner for a local-first AI experimentation workspace. Four connected nodes represent prompts, decisions, images, and extraction.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="480" gradientUnits="userSpaceOnUse"><stop stop-color="#0A101C"/><stop offset="1" stop-color="#142633"/></linearGradient>
+    <linearGradient id="accent" x1="810" y1="90" x2="1170" y2="390" gradientUnits="userSpaceOnUse"><stop stop-color="#CEFA76"/><stop offset="1" stop-color="#65DCE3"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#A5CDD8" stroke-opacity=".055"/></pattern>
+  </defs>
+  <rect width="1280" height="480" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="480" rx="24" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1278" height="478" rx="23" stroke="#A5CDD8" stroke-opacity=".15"/>
+  <path d="M72 64H100" stroke="#CEFA76" stroke-width="3"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#B2C4D1">
+    <text x="112" y="69">DEVHUB.LT / BUILT IN-HOUSE. SHARED FREELY.</text>
+    <text x="72" y="428">LOCAL-FIRST / MULTIMODAL / BRING YOUR OWN KEY</text>
+  </g>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+    <text x="67" y="178" fill="#F4F8FC" font-size="94" font-weight="800" letter-spacing="-5">AI Labs<tspan fill="#CEFA76">.</tspan></text>
+    <text x="72" y="247" fill="#F4F8FC" font-size="36" font-weight="650" letter-spacing="-1">Put models under</text>
+    <text x="72" y="292" fill="#F4F8FC" font-size="36" font-weight="650" letter-spacing="-1">the microscope.</text>
+    <text x="72" y="342" fill="#9EB3C4" font-size="18">Build prompts. Compare models. Inspect the evidence.</text>
+  </g>
+  <g transform="translate(840 56)">
+    <circle cx="140" cy="180" r="163" stroke="#9BB2C3" stroke-opacity=".12" stroke-dasharray="3 8"/>
+    <circle cx="140" cy="180" r="111" stroke="#9BB2C3" stroke-opacity=".15"/>
+    <path d="M140 83V277M43 180H237M71 111L209 249M71 249L209 111" stroke="url(#accent)" stroke-opacity=".5"/>
+    <rect x="90" y="130" width="100" height="100" rx="27" fill="#CEFA76"/>
+    <path d="M132 153H148M135 153V172L121 197C118 202 121 207 127 207H153C159 207 162 202 159 197L145 172V153M128 186H152" stroke="#11221B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#14222F" stroke="#52727F"><rect x="80" y="20" width="120" height="56" rx="12"/><rect x="226" y="152" width="120" height="56" rx="12"/><rect x="80" y="284" width="120" height="56" rx="12"/><rect x="-66" y="152" width="120" height="56" rx="12"/></g>
+    <g fill="#D4EBED" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" text-anchor="middle"><text x="140" y="53">PROMPTS</text><text x="286" y="185">DECISIONS</text><text x="140" y="317">IMAGES</text><text x="-6" y="185">EXTRACTION</text></g>
+    <g fill="#65DCE3"><circle cx="140" cy="76" r="4"/><circle cx="226" cy="180" r="4"/><circle cx="140" cy="284" r="4"/><circle cx="54" cy="180" r="4"/></g>
+  </g>
+  <rect x="1130" y="410" width="80" height="24" rx="12" fill="#CEFA76" fill-opacity=".1"/>
+  <text x="1170" y="426" text-anchor="middle" fill="#CEFA76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">{ labs }</text>
+</svg>

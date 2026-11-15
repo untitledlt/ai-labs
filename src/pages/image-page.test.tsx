@@ -175,7 +175,7 @@ describe('ImagePage', () => {
     const user = userEvent.setup();
     const provider = await seedActiveProvider();
     localStorage.setItem(
-      'ai-test-agent:image-gen-draft',
+      'ai-labs:image-gen-draft',
       JSON.stringify({
         name: '',
         prompt: 'A cat in a hat',

@@ -33,7 +33,7 @@ import type { DecisionCallResult } from '../types';
 import type { DecisionRecord } from '../db/types';
 import styles from './decision-page.module.css';
 
-const DRAFT_STORAGE_KEY = 'ai-test-agent:decision-draft';
+const DRAFT_STORAGE_KEY = 'ai-labs:decision-draft';
 
 function buildDecisionPageContentString(
   stateItems: StateItem[],

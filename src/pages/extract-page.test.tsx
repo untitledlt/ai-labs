@@ -21,7 +21,7 @@ vi.mock('../lib/openrouter-client', () => ({
 import { ExtractPage } from './extract-page';
 import { submitExtraction } from '../lib/openrouter-client';
 
-const DRAFT_KEY = 'ai-test-agent:extract-draft';
+const DRAFT_KEY = 'ai-labs:extract-draft';
 const ONE_IMAGE = [{ id: 'img1', dataUrl: 'data:image/jpeg;base64,AAA', fileName: 'receipt.jpg' }];
 
 async function seedActiveProvider(): Promise<ProviderProfile> {

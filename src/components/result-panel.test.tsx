@@ -3,9 +3,9 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from '../test/render';
 import { ResultPanel } from './result-panel';
-import type { AiTestAgentResult } from '../types';
+import type { AiLabsResult } from '../types';
 
-const sampleResult: AiTestAgentResult = {
+const sampleResult: AiLabsResult = {
   id: 'gen-1',
   model: 'anthropic/claude-sonnet-5',
   choices: [

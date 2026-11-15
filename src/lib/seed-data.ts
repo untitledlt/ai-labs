@@ -3,7 +3,7 @@ import { getOrCreateAppSettings } from '../hooks/use-providers';
 import { randomUUID } from './uuid';
 import type { AgentRecord, AppSettings, ProviderProfile } from '../db/types';
 
-const MODEL_STORAGE_KEY = 'ai-test-agent:last-model';
+const MODEL_STORAGE_KEY = 'ai-labs:last-model';
 const SEED_MODEL = 'google/gemini-3.1-flash-lite';
 
 export const PRISON_RECORD_CONTENT = JSON.stringify(

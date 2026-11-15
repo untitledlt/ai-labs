@@ -45,7 +45,7 @@ async function openRecord(item: typeof cases[number], options: { tab?: string; c
 
 describe('saved record navigation', () => {
   it.each(cases.slice(1))('does not warn when reopening a browser-stored $path draft', async ({ path, Page }) => {
-    const draftKey = `ai-test-agent:${path === '/image' ? 'image-gen' : path.slice(1)}-draft`;
+    const draftKey = `ai-labs:${path === '/image' ? 'image-gen' : path.slice(1)}-draft`;
     const draft = {
       name: 'Restored draft', prompt: 'A cat', instructions: 'Extract the receipt', schema: '{}',
       inputImages: [], stateItems: [], questions: [],
@@ -75,7 +75,7 @@ describe('saved record navigation', () => {
   });
 
   it.each(['form', 'editor', 'multiple'])('does not warn for cached Agent in %s mode', async (mode) => {
-    localStorage.setItem('ai-test-agent:editor-mode', mode === 'editor' ? 'editor' : 'form');
+    localStorage.setItem('ai-labs:editor-mode', mode === 'editor' ? 'editor' : 'form');
     const user = await openRecord(cases[0], { cached: true, tab: mode === 'multiple' ? 'multiple' : 'single' });
     await user.click(screen.getByRole('button', { name: 'Menu' }));
     await user.click(screen.getByRole('menuitem', { name: 'Home' }));
